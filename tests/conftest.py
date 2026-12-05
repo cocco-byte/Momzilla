@@ -33,6 +33,8 @@ def _postgres_reachable() -> bool:
 def db():
     """Fresh tables for one test. Skips the test when Postgres isn't available."""
     if not _postgres_reachable():
+        if os.environ.get("MOMZILLA_REQUIRE_DB"):          # CI: a missing database is a failure
+            pytest.fail("MOMZILLA_REQUIRE_DB is set but Postgres is not reachable")
         pytest.skip("Postgres not reachable at MOMZILLA_TEST_DATABASE_URL")
     from backend import db as dbmod
     with dbmod.get_pool().connection() as conn:
