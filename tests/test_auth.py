@@ -1,8 +1,5 @@
-import sys
+import pytest
 import uuid
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from fastapi.testclient import TestClient
 
@@ -11,6 +8,9 @@ from backend.auth import hash_password
 from backend.main import app
 
 client = TestClient(app)
+
+# every test here needs Postgres
+pytestmark = pytest.mark.usefixtures("db")
 
 
 def make_counselor(username="counselor-a", password="correct-horse-battery-staple"):

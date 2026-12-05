@@ -60,9 +60,13 @@ def chat(req: ChatRequest):
 
     session.history.append(ChatTurn(role="user", content=req.message))
 
-    tier = classify_risk(session.history)
+    result = classify_risk(session.history)
+    tier = result.tier
+    if result.source != "claude":
+        # Operational signal only: which fallback ran and why. Never message content.
+        print(f"[classifier] fallback={result.source} reason={result.error}")
     if DEBUG_LOG_TIERS:
-        print(f"[debug] session={session.id} tier={tier.name}")
+        print(f"[debug] session={session.id} tier={tier.name} source={result.source}")
 
     reply = generate_reply(session.history, tier, session.resources_shown)
     if tier >= CRISIS_RESOURCE_MIN_TIER:

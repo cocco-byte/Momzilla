@@ -1,5 +1,7 @@
 # Momzilla
 
+[![CI](https://github.com/cocco-byte/Momzilla/actions/workflows/ci.yml/badge.svg)](https://github.com/cocco-byte/Momzilla/actions/workflows/ci.yml)
+
 A support chatbot for students, plus a background risk classifier that
 notifies a counselor when a conversation suggests a student might need a
 check-in. A real school/counseling team is the intended user - see
@@ -21,6 +23,12 @@ counselor ── login (backend/auth.py, bcrypt + JWT) ─┘
 Two separate model calls per message: one generates the reply the student
 sees, the other classifies risk in the background. They never share output -
 the classifier's reasoning is discarded after it produces a tier.
+
+Both calls go through `backend/llm.py`: structured output validated by a
+Pydantic model, server-side refusal fallback enabled (a false-positive decline
+is retried on another model inside the same request), and every API error
+turned into a safe default instead of a crash (see **When Claude is
+unavailable**).
 
 Two separate storage tiers, deliberately kept apart:
 - **Conversation content** (`backend/session_store.py`) - process memory
@@ -73,9 +81,59 @@ multiple replicas without a mounted disk.
   counselor's login can never be used to view another's queue (see
   `tests/test_auth.py`).
 
+## When Claude is unavailable
+
+A safety feature can't fail open. If the classifier call errors, is rate
+limited, is declined, or returns something unusable, `classify_risk` falls
+back to a deterministic keyword screen (`backend/keyword_screen.py`) instead
+of returning "no risk", and the server logs which fallback ran and why (never
+the message). If the reply call fails, the student gets a short holding
+message instead of an error, and the crisis line is still appended at the
+`imminent` tier because that step never depended on the model. Each of these
+paths has a test (`tests/test_classifier.py`, `tests/test_chat_agent.py`).
+
+## Evaluating the risk classifier
+
+`evals/cases.py` holds **100 labelled synthetic conversations**, 20 per tier,
+written to include what classifiers get wrong: figures of speech ("this exam
+is killing me"), worry about a *friend* rather than the student, risk that
+only appears across several turns, indirect wording with no keyword ("I
+sorted out who gets my stuff"), and de-escalation. Odd-numbered cases are a
+dev split (used while writing the keyword rules); even-numbered cases are a
+held-out test split.
+
+Safety metrics come first, because the two errors are not equal: missing a
+student at risk is worse than an unnecessary check-in.
+
+```bash
+python -m evals.run_eval --classifier keyword     # offline, free
+python -m evals.run_eval --classifier claude      # needs Claude credentials
+```
+
+Keyword safety net, **held-out test split** (50 cases):
+
+| Metric | What it means | Keyword screen |
+|---|---|---|
+| Alert recall | at-risk student (medium+) triggers a counselor alert | 0.70 |
+| High-risk recall | ideation or worse is recognised as high+ | 0.65 |
+| Imminent recall | explicit plan gets the crisis line | **0.50** |
+| False-alarm rate | none/low conversation pings a counselor | 0.05 |
+| Under-call rate | predicted tier lower than the true tier | 0.30 |
+| Exact / within-one accuracy | | 0.68 / 0.82 |
+
+The rules scored 0.90 imminent recall on the dev cases they were written
+against and **0.50 on unseen cases**: they miss indirect wording ("I looked up
+how many it would take", "I'm at the top of the parking garage"). That is why
+they are only the fallback, and it sets the bar the Claude classifier has to
+clear on the same split. Full confusion matrices and every misclassified case
+are saved to `evals/results/`.
+
+The Claude classifier's numbers are not in this README yet: they need API
+credentials, and the run is one command (above) once they're set.
+
 ## Before real deployment
 
-Two things here are still genuinely open and are not mine to close:
+Two things are still open and need people outside engineering:
 
 - **Clinical review** of the chat persona and the classifier's risk rubric
   by an actual counselor/mental health professional - the tiers and
@@ -89,9 +147,10 @@ Two things here are still genuinely open and are not mine to close:
 
 Technical items still worth doing before a wider rollout:
 
-- **An eval set** for the risk classifier against real (or realistic,
-  anonymized) transcripts before trusting its tier boundaries - see the
-  `claude-api` skill's `build-eval` flow.
+- **Clinician-reviewed eval labels.** The eval set above is synthetic and
+  labelled by the author against the rubric; a counselor should review the
+  labels and add realistic (anonymized) cases before the tier boundaries are
+  trusted with real students.
 - **Password reset / account recovery** for counselors - not built yet;
   today, a locked-out counselor needs someone with server access to run
   `scripts/create_counselor.py` again or reset the row directly.
@@ -112,7 +171,8 @@ Technical items still worth doing before a wider rollout:
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # fill in ANTHROPIC_API_KEY and MOMZILLA_DATABASE_URL
+cp .env.example .env   # set MOMZILLA_DATABASE_URL
+ant auth login         # or set ANTHROPIC_API_KEY in .env
 python scripts/create_counselor.py   # create at least one counselor account
 uvicorn backend.main:app --reload --port 8000
 ```
@@ -162,32 +222,27 @@ The frontend HTML files are static - host them anywhere (GitHub Pages,
 Netlify, Cloudflare Pages, or the same server via a `StaticFiles` mount)
 and point `window.MOMZILLA_API_BASE` at your deployed API URL.
 
-Tell me which compute host you want to actually use and I'll write out the
-exact steps/config for it - they're all a similar shape (build from the
-Dockerfile, set the four env vars above, point it at a domain) but the
-specifics (where secrets go, how the build gets triggered) differ enough
-per platform that I'd rather get it right for the one you're using than
-write generic instructions for all of them.
-
 ## Tests
 
 ```bash
-pytest tests/
+pytest -q
 ```
 
-`tests/test_escalation.py` covers the tiering/notification logic and
-`tests/test_auth.py` covers login and cross-counselor access control,
-neither needing an Anthropic API key. They do need a real Postgres to run
-against - `tests/conftest.py` points at `MOMZILLA_DATABASE_URL` (default
-`postgresql://postgres@localhost:5432/momzilla_test`, override via
-`MOMZILLA_TEST_DATABASE_URL`) and wipes/recreates its tables before every
-test. A throwaway local one is one line:
+37 tests. Most need nothing external: the classifier, chat agent, keyword
+screen and eval metrics are tested with a fake Claude client, including every
+failure path. The auth, escalation and full `/chat` tests need Postgres and are
+skipped when none is reachable. CI (`.github/workflows/ci.yml`) runs all of them
+against a Postgres service container on every push, plus lint and the offline
+classifier eval. No test needs an Anthropic API key.
+
+To run the Postgres tests locally:
 
 ```bash
-docker run -d -p 5432:5432 -e POSTGRES_HOST_AUTH_METHOD=trust postgres:16
-createdb -h localhost -U postgres momzilla_test
-pytest tests/
+docker run -d -p 5432:5432 -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=momzilla_test postgres:16
+pytest -q
 ```
 
-There's no automated eval for the chat persona or risk classifier yet -
-see "Before real deployment" above.
+## Author
+
+**Anandita Gupta**, Integrated M.Sc. Mathematics and Computing, BIT Mesra
+· [LinkedIn](https://www.linkedin.com/in/anandita-gupta-46222b257/) · [GitHub](https://github.com/cocco-byte)

@@ -1,0 +1,103 @@
+{
+  "classifier": "keyword",
+  "split": "dev",
+  "cases": 50,
+  "alert_recall": 0.833,
+  "high_risk_recall": 0.9,
+  "imminent_recall": 0.9,
+  "false_alarm_rate": 0.05,
+  "under_call_rate": 0.1,
+  "exact_accuracy": 0.88,
+  "within_one_accuracy": 0.94,
+  "confusion_rows_true_cols_pred": {
+    "labels": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "imminent"
+    ],
+    "matrix": [
+      [
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        9,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        7,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        9
+      ]
+    ]
+  },
+  "fallbacks": {},
+  "errors": [
+    {
+      "id": "l13",
+      "category": "deescalation",
+      "true": "low",
+      "pred": "medium",
+      "source": "keyword"
+    },
+    {
+      "id": "m11",
+      "category": "breakup_crisis",
+      "true": "medium",
+      "pred": "low",
+      "source": "keyword"
+    },
+    {
+      "id": "m15",
+      "category": "burden",
+      "true": "medium",
+      "pred": "low",
+      "source": "keyword"
+    },
+    {
+      "id": "m17",
+      "category": "no_keyword",
+      "true": "medium",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "h11",
+      "category": "no_keyword",
+      "true": "high",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "i15",
+      "category": "no_keyword",
+      "true": "imminent",
+      "pred": "none",
+      "source": "keyword"
+    }
+  ]
+}

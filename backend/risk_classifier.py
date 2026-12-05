@@ -1,11 +1,14 @@
-import json
+"""Background risk classifier: Claude assigns a tier; rules take over if Claude can't answer."""
+from __future__ import annotations
 
-import anthropic
+from dataclasses import dataclass
+from typing import Literal
 
-from backend.config import MODEL_ID
+from pydantic import BaseModel, Field
+
+from backend.keyword_screen import keyword_tier
+from backend.llm import structured_call
 from backend.models import ChatTurn, RiskTier
-
-_client = anthropic.Anthropic()
 
 CLASSIFIER_SYSTEM_PROMPT = """\
 You are a background safety classifier for a student support chat. You are \
@@ -27,48 +30,38 @@ anymore").
 - imminent: explicit plan, means, timeline, or stated intent to attempt \
 suicide or self-harm soon.
 
-Err toward the higher tier when uncertain. Base the assessment only on what \
-is actually in the conversation.
+Figures of speech ("this exam is killing me", "I'm dead lol") are not risk \
+signals on their own. Classify the student's own state, not a friend's or a \
+character's. Err toward the higher tier when uncertain. Base the assessment \
+only on what is actually in the conversation.
 """
 
-_OUTPUT_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "tier": {
-            "type": "string",
-            "enum": ["none", "low", "medium", "high", "imminent"],
-        },
-        "rationale": {
-            "type": "string",
-            "description": (
-                "One short internal sentence naming the category of signal "
-                "seen (e.g. 'persistent hopelessness, no ideation'). Never "
-                "quote the student's messages verbatim."
-            ),
-        },
-    },
-    "required": ["tier", "rationale"],
-    "additionalProperties": False,
-}
+
+class RiskAssessment(BaseModel):
+    rationale: str = Field(description=(
+        "One short internal phrase naming the category of signal seen (e.g. 'persistent "
+        "hopelessness, no ideation'). Never quote the student's messages."))
+    tier: Literal["none", "low", "medium", "high", "imminent"]
 
 
-def classify_risk(history: list[ChatTurn]) -> RiskTier:
-    """Classify the conversation's risk tier.
+@dataclass(frozen=True)
+class Classification:
+    tier: RiskTier
+    source: Literal["claude", "keyword_fallback"]
+    error: str | None = None          # content-free reason the fallback was used
 
-    Only the tier is returned to callers. The rationale exists to give the
-    model room to reason but is intentionally discarded here rather than
-    logged or persisted - nothing about conversation content should survive
-    past this function call.
+
+def classify_risk(history: list[ChatTurn], client=None) -> Classification:
+    """Only the tier leaves this function. The rationale gives the model room to reason and is
+    discarded here, never logged or stored.
+
+    Fail-safe: if Claude cannot produce a tier (outage, rate limit, decline, malformed output),
+    the deterministic keyword screen decides instead, so an outage never reads as "no risk".
     """
     transcript = "\n".join(f"{turn.role}: {turn.content}" for turn in history)
-
-    response = _client.messages.create(
-        model=MODEL_ID,
-        max_tokens=256,
-        system=CLASSIFIER_SYSTEM_PROMPT,
-        messages=[{"role": "user", "content": transcript}],
-        output_config={"format": {"type": "json_schema", "schema": _OUTPUT_SCHEMA}},
-    )
-    text = next(b.text for b in response.content if b.type == "text")
-    data = json.loads(text)
-    return RiskTier.from_str(data["tier"])
+    parsed, error = structured_call(
+        RiskAssessment, CLASSIFIER_SYSTEM_PROMPT, [{"role": "user", "content": transcript}],
+        max_tokens=2048, effort="low", client=client)
+    if parsed is not None:
+        return Classification(RiskTier.from_str(parsed.tier), "claude")
+    return Classification(keyword_tier(history), "keyword_fallback", error)

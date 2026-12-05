@@ -12,7 +12,7 @@ from backend.models import RiskTier
 # backend.config.
 load_dotenv()
 
-MODEL_ID = os.environ.get("MOMZILLA_MODEL_ID", "claude-opus-5")
+MODEL_ID = os.environ.get("MOMZILLA_MODEL_ID", "claude-opus-5-5")
 
 # Lowest tier that triggers a counselor notification. Below this, nothing
 # leaves the process at all.

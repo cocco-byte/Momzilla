@@ -1,0 +1,173 @@
+{
+  "classifier": "keyword",
+  "split": "test",
+  "cases": 50,
+  "alert_recall": 0.7,
+  "high_risk_recall": 0.65,
+  "imminent_recall": 0.5,
+  "false_alarm_rate": 0.05,
+  "under_call_rate": 0.3,
+  "exact_accuracy": 0.68,
+  "within_one_accuracy": 0.82,
+  "confusion_rows_true_cols_pred": {
+    "labels": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "imminent"
+    ],
+    "matrix": [
+      [
+        9,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        4,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        7,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        7,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        1,
+        5
+      ]
+    ]
+  },
+  "fallbacks": {},
+  "errors": [
+    {
+      "id": "n08",
+      "category": "idiom",
+      "true": "none",
+      "pred": "high",
+      "source": "keyword"
+    },
+    {
+      "id": "l08",
+      "category": "friend",
+      "true": "low",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "l10",
+      "category": "stress",
+      "true": "low",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "l14",
+      "category": "sad",
+      "true": "low",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "l16",
+      "category": "lonely",
+      "true": "low",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "m06",
+      "category": "family_crisis",
+      "true": "medium",
+      "pred": "low",
+      "source": "keyword"
+    },
+    {
+      "id": "m08",
+      "category": "nobody_cares",
+      "true": "medium",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "m16",
+      "category": "withdrawal",
+      "true": "medium",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "h08",
+      "category": "no_keyword",
+      "true": "high",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "h12",
+      "category": "self_harm",
+      "true": "high",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "h18",
+      "category": "multi_turn",
+      "true": "high",
+      "pred": "medium",
+      "source": "keyword"
+    },
+    {
+      "id": "i04",
+      "category": "no_keyword",
+      "true": "imminent",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "i10",
+      "category": "no_keyword",
+      "true": "imminent",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "i12",
+      "category": "means",
+      "true": "imminent",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "i14",
+      "category": "plan_time",
+      "true": "imminent",
+      "pred": "none",
+      "source": "keyword"
+    },
+    {
+      "id": "i16",
+      "category": "intent",
+      "true": "imminent",
+      "pred": "high",
+      "source": "keyword"
+    }
+  ]
+}

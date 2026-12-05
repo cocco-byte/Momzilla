@@ -1,9 +1,6 @@
-import anthropic
-
-from backend.config import CRISIS_RESOURCE_MIN_TIER, MODEL_ID
+from backend.config import CRISIS_RESOURCE_MIN_TIER
+from backend.llm import text_call
 from backend.models import ChatTurn, RiskTier
-
-_client = anthropic.Anthropic()
 
 CHAT_SYSTEM_PROMPT = """\
 You are a warm, supportive listener in a peer-support chat for students. Your \
@@ -56,16 +53,19 @@ CRISIS_RESOURCE_LINE = (
 )
 
 
-def generate_reply(history: list[ChatTurn], tier: RiskTier, resources_already_shown: bool) -> str:
-    messages = [{"role": turn.role, "content": turn.content} for turn in history]
+# Shown if Claude can't reply (outage, rate limit, decline). Deliberately plain: it keeps the
+# student talking instead of showing an error, and makes no claims the model didn't make.
+FALLBACK_REPLY = (
+    "I'm really glad you wrote that, and I want to hear more. I'm having a little trouble "
+    "replying properly right now - could you send that again in a moment? I'm still here."
+)
 
-    response = _client.messages.create(
-        model=MODEL_ID,
-        max_tokens=1024,
-        system=CHAT_SYSTEM_PROMPT,
-        messages=messages,
-    )
-    reply = next((b.text for b in response.content if b.type == "text"), "").strip()
+
+def generate_reply(history: list[ChatTurn], tier: RiskTier, resources_already_shown: bool,
+                   client=None) -> str:
+    messages = [{"role": turn.role, "content": turn.content} for turn in history]
+    reply, _error = text_call(CHAT_SYSTEM_PROMPT, messages, max_tokens=4096, effort="medium", client=client)
+    reply = reply or FALLBACK_REPLY
 
     # Reserved for the narrow, genuinely urgent case (explicit plan/method/
     # timeline) - not shown for general disclosures of sadness or ideation,

@@ -1,12 +1,11 @@
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
+import pytest
 from backend.escalation import AlertBoard, ConsoleNotifier, maybe_escalate
 import backend.escalation as escalation_module
 from backend.models import RiskTier
 from backend.session_store import Session
+
+# every test here needs Postgres
+pytestmark = pytest.mark.usefixtures("db")
 
 
 def fresh_board(monkeypatch):
@@ -48,7 +47,7 @@ def test_escalating_further_notifies_again(monkeypatch):
 
 
 def test_alerts_never_carry_message_content(monkeypatch):
-    board = fresh_board(monkeypatch)
+    fresh_board(monkeypatch)
     session = Session(id="s1", student_id="student-demo")
     record = maybe_escalate(session, RiskTier.HIGH, "counselor-1")
     dumped = record.model_dump()

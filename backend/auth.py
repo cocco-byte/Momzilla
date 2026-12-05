@@ -46,9 +46,9 @@ def get_current_counselor(creds: HTTPAuthorizationCredentials = Depends(_bearer)
     try:
         payload = jwt.decode(creds.credentials, JWT_SECRET, algorithms=[JWT_ALGORITHM])
     except jwt.ExpiredSignatureError:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Session expired, please log in again")
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Session expired, please log in again") from None
     except jwt.InvalidTokenError:
-        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid session token")
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid session token") from None
 
     counselor = db.get_counselor_by_id(payload["sub"])
     if counselor is None:
