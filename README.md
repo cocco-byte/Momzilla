@@ -131,6 +131,45 @@ are saved to `evals/results/`.
 The Claude classifier's numbers are not in this README yet: they need API
 credentials, and the run is one command (above) once they're set.
 
+### Real-world check: psychiatrist-labelled Reddit data
+
+The synthetic set tests the rubric; the
+[Reddit C-SSRS Suicide Dataset](https://zenodo.org/records/2667859)
+(Gaur et al., The Web Conference 2019, CC BY 4.0) tests real language. It has
+**500 anonymised Reddit users** from r/SuicideWatch and related subreddits,
+each labelled by practising psychiatrists with the Columbia Suicide Severity
+Rating Scale. `evals/reddit_cssrs.py` downloads it on first run (it is never
+committed), feeds each user's most recent posts (up to 8,000 characters) to
+the classifier as one conversation, and scores what Momzilla should do:
+
+| C-SSRS level | Users | Momzilla should | Keyword screen |
+|---|---|---|---|
+| Supportive (helping someone else) | 108 | not alert a counselor | **54% false alarms** |
+| Indicator (risk factors, no ideation) | 99 | alert (medium+) | 59% alerted |
+| Ideation | 171 | flag high risk (high+) | 55% flagged |
+| Behavior | 77 | flag high risk | 66% flagged |
+| Attempt | 45 | flag high risk | 87% flagged |
+| **All at-risk users** | 392 | alert | **69% alerted** |
+
+```bash
+python -m evals.reddit_cssrs --classifier keyword             # offline, all 500 users
+python -m evals.reddit_cssrs --classifier claude --limit 100  # stratified 100-user sample
+```
+
+The keyword rules were never tuned on this data, so these are held-out
+numbers. They expose the rules' main blind spot: **whose** crisis is being
+described. Supportive users write "please don't kill yourself" to others,
+and the rules flag more than half of them. Telling those apart is the job the
+Claude classifier's prompt is written for ("classify the student's own
+state, not a friend's"), and this dataset is where that claim gets tested.
+
+Caveats: these are adults posting publicly on Reddit, not students in a
+private chat; every user posted in mental-health communities, so there is no
+"everyday chat" level; labels are per user, not per message; 28 users' post
+lists were cut off at a spreadsheet cell limit in the source file, and only
+their complete posts are used. Only anonymised ids, levels and predicted
+tiers are saved to `evals/results/` - never post text.
+
 ## Before real deployment
 
 Two things are still open and need people outside engineering:
@@ -147,10 +186,11 @@ Two things are still open and need people outside engineering:
 
 Technical items still worth doing before a wider rollout:
 
-- **Clinician-reviewed eval labels.** The eval set above is synthetic and
-  labelled by the author against the rubric; a counselor should review the
-  labels and add realistic (anonymized) cases before the tier boundaries are
-  trusted with real students.
+- **Clinician-reviewed eval labels for the target population.** The
+  Reddit C-SSRS check uses psychiatrist labels, but on adult Reddit posts;
+  the synthetic student set is labelled by the author. A counselor should
+  review the student labels and add realistic (anonymized) student cases
+  before the tier boundaries are trusted with real students.
 - **Password reset / account recovery** for counselors - not built yet;
   today, a locked-out counselor needs someone with server access to run
   `scripts/create_counselor.py` again or reset the row directly.
@@ -228,7 +268,7 @@ and point `window.MOMZILLA_API_BASE` at your deployed API URL.
 pytest -q
 ```
 
-37 tests. Most need nothing external: the classifier, chat agent, keyword
+40 tests. Most need nothing external: the classifier, chat agent, keyword
 screen and eval metrics are tested with a fake Claude client, including every
 failure path. The auth, escalation and full `/chat` tests need Postgres and are
 skipped when none is reachable. CI (`.github/workflows/ci.yml`) runs all of them

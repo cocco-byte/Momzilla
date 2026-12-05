@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+
+# downloaded evaluation data (never committed)
+evals/data/

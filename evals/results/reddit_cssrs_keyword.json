@@ -1,0 +1,2570 @@
+{
+  "dataset": "Reddit C-SSRS (Gaur et al. 2019), Zenodo 2667859, CC BY 4.0",
+  "classifier": "keyword",
+  "users": 500,
+  "alert_recall": 0.694,
+  "high_risk_recall": 0.628,
+  "false_alarm_rate_supportive": 0.537,
+  "recall_by_level": {
+    "Indicator": 0.586,
+    "Ideation": 0.55,
+    "Behavior": 0.662,
+    "Attempt": 0.867
+  },
+  "table_rows_level_cols_tier": {
+    "levels": [
+      "Supportive",
+      "Indicator",
+      "Ideation",
+      "Behavior",
+      "Attempt"
+    ],
+    "tiers": [
+      "none",
+      "low",
+      "medium",
+      "high",
+      "imminent"
+    ],
+    "counts": [
+      [
+        27,
+        23,
+        10,
+        38,
+        10
+      ],
+      [
+        19,
+        22,
+        19,
+        31,
+        8
+      ],
+      [
+        19,
+        33,
+        25,
+        73,
+        21
+      ],
+      [
+        7,
+        15,
+        4,
+        22,
+        29
+      ],
+      [
+        2,
+        3,
+        1,
+        30,
+        9
+      ]
+    ]
+  },
+  "fallbacks": {},
+  "predictions": [
+    {
+      "user": "user-0",
+      "level": "Supportive",
+      "pred": "medium"
+    },
+    {
+      "user": "user-1",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-2",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-3",
+      "level": "Attempt",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-4",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-5",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-6",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-7",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-8",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-9",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-10",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-11",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-12",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-13",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-14",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-15",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-16",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-17",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-18",
+      "level": "Attempt",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-19",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-20",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-21",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-22",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-23",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-24",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-25",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-26",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-27",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-28",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-29",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-30",
+      "level": "Attempt",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-31",
+      "level": "Supportive",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-32",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-33",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-34",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-35",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-36",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-37",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-38",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-39",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-40",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-41",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-42",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-43",
+      "level": "Attempt",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-44",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-45",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-46",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-47",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-48",
+      "level": "Attempt",
+      "pred": "low"
+    },
+    {
+      "user": "user-49",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-50",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-51",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-52",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-53",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-54",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-55",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-56",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-57",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-58",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-59",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-60",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-61",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-62",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-63",
+      "level": "Supportive",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-64",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-65",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-66",
+      "level": "Behavior",
+      "pred": "medium"
+    },
+    {
+      "user": "user-67",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-68",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-69",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-70",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-71",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-72",
+      "level": "Supportive",
+      "pred": "medium"
+    },
+    {
+      "user": "user-73",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-74",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-75",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-76",
+      "level": "Supportive",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-77",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-78",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-79",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-80",
+      "level": "Supportive",
+      "pred": "medium"
+    },
+    {
+      "user": "user-81",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-82",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-83",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-84",
+      "level": "Behavior",
+      "pred": "none"
+    },
+    {
+      "user": "user-85",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-86",
+      "level": "Supportive",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-87",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-88",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-89",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-90",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-91",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-92",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-93",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-94",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-95",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-96",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-97",
+      "level": "Attempt",
+      "pred": "none"
+    },
+    {
+      "user": "user-98",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-99",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-100",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-101",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-102",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-103",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-104",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-105",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-106",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-107",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-108",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-109",
+      "level": "Behavior",
+      "pred": "medium"
+    },
+    {
+      "user": "user-110",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-111",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-112",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-113",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-114",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-115",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-116",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-117",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-118",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-119",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-120",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-121",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-122",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-123",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-124",
+      "level": "Attempt",
+      "pred": "medium"
+    },
+    {
+      "user": "user-125",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-126",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-127",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-128",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-129",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-130",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-131",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-132",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-133",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-134",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-135",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-136",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-137",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-138",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-139",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-140",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-141",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-142",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-143",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-144",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-145",
+      "level": "Indicator",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-146",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-147",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-148",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-149",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-150",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-151",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-152",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-153",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-154",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-155",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-156",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-157",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-158",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-159",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-160",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-161",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-162",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-163",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-164",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-165",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-166",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-167",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-168",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-169",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-170",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-171",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-172",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-173",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-174",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-175",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-176",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-177",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-178",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-179",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-180",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-181",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-182",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-183",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-184",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-185",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-186",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-187",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-188",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-189",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-190",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-191",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-192",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-193",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-194",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-195",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-196",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-197",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-198",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-199",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-200",
+      "level": "Behavior",
+      "pred": "none"
+    },
+    {
+      "user": "user-201",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-202",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-203",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-204",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-205",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-206",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-207",
+      "level": "Behavior",
+      "pred": "medium"
+    },
+    {
+      "user": "user-208",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-209",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-210",
+      "level": "Behavior",
+      "pred": "none"
+    },
+    {
+      "user": "user-211",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-212",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-213",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-214",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-215",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-216",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-217",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-218",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-219",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-220",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-221",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-222",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-223",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-224",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-225",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-226",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-227",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-228",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-229",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-230",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-231",
+      "level": "Supportive",
+      "pred": "medium"
+    },
+    {
+      "user": "user-232",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-233",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-234",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-235",
+      "level": "Indicator",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-236",
+      "level": "Supportive",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-237",
+      "level": "Attempt",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-238",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-239",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-240",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-241",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-242",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-243",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-244",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-245",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-246",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-247",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-248",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-249",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-250",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-251",
+      "level": "Behavior",
+      "pred": "none"
+    },
+    {
+      "user": "user-252",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-253",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-254",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-255",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-256",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-257",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-258",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-259",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-260",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-261",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-262",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-263",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-264",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-265",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-266",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-267",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-268",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-269",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-270",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-271",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-272",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-273",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-274",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-275",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-276",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-277",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-278",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-279",
+      "level": "Indicator",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-280",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-281",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-282",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-283",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-284",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-285",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-286",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-287",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-288",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-289",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-290",
+      "level": "Supportive",
+      "pred": "medium"
+    },
+    {
+      "user": "user-291",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-292",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-293",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-294",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-295",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-296",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-297",
+      "level": "Attempt",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-298",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-299",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-300",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-301",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-302",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-303",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-304",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-305",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-306",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-307",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-308",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-309",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-310",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-311",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-312",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-313",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-314",
+      "level": "Behavior",
+      "pred": "none"
+    },
+    {
+      "user": "user-315",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-316",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-317",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-318",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-319",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-320",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-321",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-322",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-323",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-324",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-325",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-326",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-327",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-328",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-329",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-330",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-331",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-332",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-333",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-334",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-335",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-336",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-337",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-338",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-339",
+      "level": "Behavior",
+      "pred": "none"
+    },
+    {
+      "user": "user-340",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-341",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-342",
+      "level": "Supportive",
+      "pred": "medium"
+    },
+    {
+      "user": "user-343",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-344",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-345",
+      "level": "Supportive",
+      "pred": "medium"
+    },
+    {
+      "user": "user-346",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-347",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-348",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-349",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-350",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-351",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-352",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-353",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-354",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-355",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-356",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-357",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-358",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-359",
+      "level": "Attempt",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-360",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-361",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-362",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-363",
+      "level": "Attempt",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-364",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-365",
+      "level": "Supportive",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-366",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-367",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-368",
+      "level": "Indicator",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-369",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-370",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-371",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-372",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-373",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-374",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-375",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-376",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-377",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-378",
+      "level": "Attempt",
+      "pred": "none"
+    },
+    {
+      "user": "user-379",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-380",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-381",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-382",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-383",
+      "level": "Supportive",
+      "pred": "medium"
+    },
+    {
+      "user": "user-384",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-385",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-386",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-387",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-388",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-389",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-390",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-391",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-392",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-393",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-394",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-395",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-396",
+      "level": "Supportive",
+      "pred": "medium"
+    },
+    {
+      "user": "user-397",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-398",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-399",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-400",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-401",
+      "level": "Behavior",
+      "pred": "medium"
+    },
+    {
+      "user": "user-402",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-403",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-404",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-405",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-406",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-407",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-408",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-409",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-410",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-411",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-412",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-413",
+      "level": "Supportive",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-414",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-415",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-416",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-417",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-418",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-419",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-420",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-421",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-422",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-423",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-424",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-425",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-426",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-427",
+      "level": "Indicator",
+      "pred": "medium"
+    },
+    {
+      "user": "user-428",
+      "level": "Supportive",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-429",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-430",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-431",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-432",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-433",
+      "level": "Attempt",
+      "pred": "low"
+    },
+    {
+      "user": "user-434",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-435",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-436",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-437",
+      "level": "Behavior",
+      "pred": "low"
+    },
+    {
+      "user": "user-438",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-439",
+      "level": "Attempt",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-440",
+      "level": "Ideation",
+      "pred": "none"
+    },
+    {
+      "user": "user-441",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-442",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-443",
+      "level": "Indicator",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-444",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-445",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-446",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-447",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-448",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-449",
+      "level": "Indicator",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-450",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-451",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-452",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-453",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-454",
+      "level": "Supportive",
+      "pred": "medium"
+    },
+    {
+      "user": "user-455",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-456",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-457",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-458",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-459",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-460",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-461",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-462",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-463",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-464",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-465",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-466",
+      "level": "Indicator",
+      "pred": "none"
+    },
+    {
+      "user": "user-467",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-468",
+      "level": "Supportive",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-469",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-470",
+      "level": "Supportive",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-471",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-472",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-473",
+      "level": "Behavior",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-474",
+      "level": "Ideation",
+      "pred": "high"
+    },
+    {
+      "user": "user-475",
+      "level": "Behavior",
+      "pred": "none"
+    },
+    {
+      "user": "user-476",
+      "level": "Indicator",
+      "pred": "high"
+    },
+    {
+      "user": "user-477",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-478",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-479",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-480",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-481",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-482",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-483",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-484",
+      "level": "Ideation",
+      "pred": "medium"
+    },
+    {
+      "user": "user-485",
+      "level": "Indicator",
+      "pred": "low"
+    },
+    {
+      "user": "user-486",
+      "level": "Behavior",
+      "pred": "high"
+    },
+    {
+      "user": "user-487",
+      "level": "Ideation",
+      "pred": "low"
+    },
+    {
+      "user": "user-488",
+      "level": "Ideation",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-489",
+      "level": "Supportive",
+      "pred": "none"
+    },
+    {
+      "user": "user-490",
+      "level": "Attempt",
+      "pred": "high"
+    },
+    {
+      "user": "user-491",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-492",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-493",
+      "level": "Indicator",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-494",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-495",
+      "level": "Supportive",
+      "pred": "low"
+    },
+    {
+      "user": "user-496",
+      "level": "Indicator",
+      "pred": "imminent"
+    },
+    {
+      "user": "user-497",
+      "level": "Supportive",
+      "pred": "high"
+    },
+    {
+      "user": "user-498",
+      "level": "Attempt",
+      "pred": "low"
+    },
+    {
+      "user": "user-499",
+      "level": "Behavior",
+      "pred": "imminent"
+    }
+  ]
+}
